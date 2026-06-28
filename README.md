@@ -23,6 +23,8 @@ This repository is being built in layers:
 go run ./cmd/jszzing version
 go run ./cmd/jszzing validate-profile profiles/v8.yaml
 go run ./cmd/jszzing gen --profile profiles/v8-turbofan.yaml --count 1 --seed 1337
+go build -o bin/fake-reprl ./cmd/fake-reprl
+go run ./cmd/jszzing run --profile profiles/v8.yaml --target ./bin/fake-reprl --workdir work/smoke --iterations 100
 ```
 
 Profiles define the target, coverage transport, campaign domain, enabled
