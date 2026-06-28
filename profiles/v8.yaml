@@ -1,0 +1,33 @@
+name: v8-default
+target:
+  argv:
+    - --expose-gc
+    - --allow-natives-syntax
+    - --fuzzing
+  timeout_ms: 500
+  max_execs_per_process: 10000
+coverage:
+  mode: sanitizer-pcguard
+  shm_size: 2097152
+campaign:
+  domain: default
+  generators:
+    - numeric
+    - strings
+    - arrays
+    - objects
+    - properties
+    - functions
+    - jit-tiering
+  mutators:
+    - splice
+    - input
+    - operation
+    - structure
+    - literal
+oracle:
+  crash: true
+  timeout: true
+  differential_flags:
+    - ["--jitless"]
+    - ["--no-turbofan"]

@@ -21,5 +21,9 @@ This repository is being built in layers:
 
 ```bash
 go run ./cmd/jszzing version
+go run ./cmd/jszzing validate-profile profiles/v8.yaml
 ```
 
+Profiles define the target, coverage transport, campaign domain, enabled
+generators/mutators, and oracle behavior. See `profiles/v8.yaml` for the base
+V8 profile.

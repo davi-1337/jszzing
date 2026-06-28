@@ -1,0 +1,50 @@
+name: v8-turbofan
+target:
+  argv:
+    - --expose-gc
+    - --allow-natives-syntax
+    - --fuzzing
+  timeout_ms: 700
+  max_execs_per_process: 20000
+coverage:
+  mode: sanitizer-pcguard
+  shm_size: 2097152
+campaign:
+  domain: turbofan
+  generators:
+    - numeric
+    - arrays
+    - objects
+    - properties
+    - functions
+    - jit-tiering
+    - deopt
+  mutators:
+    - splice
+    - input
+    - operation
+    - structure
+    - literal
+    - jit-loop
+  generator_weights:
+    numeric: 8
+    arrays: 9
+    objects: 8
+    properties: 8
+    functions: 6
+    jit-tiering: 14
+    deopt: 12
+  mutator_weights:
+    splice: 5
+    input: 8
+    operation: 8
+    structure: 6
+    literal: 7
+    jit-loop: 10
+oracle:
+  crash: true
+  timeout: true
+  differential_flags:
+    - ["--jitless"]
+    - ["--no-turbofan"]
+    - ["--no-maglev"]
