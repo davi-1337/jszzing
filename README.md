@@ -1,0 +1,25 @@
+# jszzing
+
+`jszzing` is a fast, profile-driven fuzzer for the V8 JavaScript engine.
+
+The project is written in Go and is designed around small focused campaigns:
+TurboFan, Maglev, object maps, regexp, GC pressure, and JS/Wasm boundaries.
+Profiles are YAML files so target flags, generators, mutators, coverage mode,
+and oracles can be changed without recompiling the fuzzer.
+
+## Status
+
+This repository is being built in layers:
+
+1. CLI and repository bootstrap.
+2. YAML profiles with validation.
+3. Compact JavaScript IR, lifter, generators, and mutators.
+4. REPRL-compatible V8 executor.
+5. Coverage-guided corpus, triage, and minimization.
+
+## Quick Start
+
+```bash
+go run ./cmd/jszzing version
+```
+
