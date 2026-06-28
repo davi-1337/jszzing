@@ -1,0 +1,49 @@
+name: v8-maglev
+target:
+  argv:
+    - --expose-gc
+    - --allow-natives-syntax
+    - --fuzzing
+  timeout_ms: 700
+  max_execs_per_process: 20000
+coverage:
+  mode: sanitizer-pcguard
+  shm_size: 2097152
+campaign:
+  domain: maglev
+  generators:
+    - numeric
+    - arrays
+    - objects
+    - properties
+    - functions
+    - jit-tiering
+    - deopt
+  mutators:
+    - splice
+    - input
+    - operation
+    - structure
+    - literal
+    - jit-loop
+  generator_weights:
+    numeric: 7
+    arrays: 8
+    objects: 8
+    properties: 9
+    functions: 7
+    jit-tiering: 16
+    deopt: 9
+  mutator_weights:
+    splice: 5
+    input: 9
+    operation: 7
+    structure: 6
+    literal: 5
+    jit-loop: 12
+oracle:
+  crash: true
+  timeout: true
+  differential_flags:
+    - ["--no-maglev"]
+    - ["--jitless"]

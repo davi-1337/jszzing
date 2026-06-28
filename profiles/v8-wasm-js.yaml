@@ -1,0 +1,40 @@
+name: v8-wasm-js
+target:
+  argv:
+    - --expose-gc
+    - --allow-natives-syntax
+    - --fuzzing
+    - --experimental-wasm-gc
+  timeout_ms: 900
+  max_execs_per_process: 10000
+coverage:
+  mode: sanitizer-pcguard
+  shm_size: 2097152
+campaign:
+  domain: wasm-js
+  generators:
+    - numeric
+    - arrays
+    - objects
+    - functions
+    - wasm-js
+    - gc
+  mutators:
+    - splice
+    - input
+    - operation
+    - structure
+    - literal
+  generator_weights:
+    numeric: 4
+    arrays: 5
+    objects: 5
+    functions: 5
+    wasm-js: 18
+    gc: 6
+oracle:
+  crash: true
+  timeout: true
+  differential_flags:
+    - ["--jitless"]
+    - ["--no-liftoff"]

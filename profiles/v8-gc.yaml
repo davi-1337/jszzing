@@ -1,0 +1,39 @@
+name: v8-gc
+target:
+  argv:
+    - --expose-gc
+    - --allow-natives-syntax
+    - --fuzzing
+  timeout_ms: 800
+  max_execs_per_process: 5000
+coverage:
+  mode: sanitizer-pcguard
+  shm_size: 2097152
+campaign:
+  domain: gc
+  generators:
+    - numeric
+    - arrays
+    - objects
+    - properties
+    - functions
+    - gc
+  mutators:
+    - splice
+    - input
+    - operation
+    - structure
+    - literal
+  generator_weights:
+    numeric: 4
+    arrays: 7
+    objects: 8
+    properties: 7
+    functions: 5
+    gc: 18
+oracle:
+  crash: true
+  timeout: true
+  differential_flags:
+    - ["--single-threaded-gc"]
+    - ["--jitless"]

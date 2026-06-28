@@ -1,0 +1,44 @@
+name: v8-objects
+target:
+  argv:
+    - --expose-gc
+    - --allow-natives-syntax
+    - --fuzzing
+  timeout_ms: 600
+  max_execs_per_process: 20000
+coverage:
+  mode: sanitizer-pcguard
+  shm_size: 2097152
+campaign:
+  domain: objects
+  generators:
+    - numeric
+    - strings
+    - arrays
+    - objects
+    - properties
+    - functions
+    - jit-tiering
+    - deopt
+  mutators:
+    - splice
+    - input
+    - operation
+    - structure
+    - literal
+    - jit-loop
+  generator_weights:
+    numeric: 4
+    strings: 5
+    arrays: 8
+    objects: 15
+    properties: 18
+    functions: 6
+    jit-tiering: 8
+    deopt: 10
+oracle:
+  crash: true
+  timeout: true
+  differential_flags:
+    - ["--jitless"]
+    - ["--no-turbofan"]

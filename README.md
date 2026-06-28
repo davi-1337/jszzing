@@ -30,3 +30,12 @@ go run ./cmd/jszzing run --profile profiles/v8.yaml --target ./bin/fake-reprl --
 Profiles define the target, coverage transport, campaign domain, enabled
 generators/mutators, and oracle behavior. See `profiles/v8.yaml` for the base
 V8 profile.
+
+Included V8 campaigns:
+
+- `profiles/v8-turbofan.yaml`
+- `profiles/v8-maglev.yaml`
+- `profiles/v8-wasm-js.yaml`
+- `profiles/v8-regexp.yaml`
+- `profiles/v8-objects.yaml`
+- `profiles/v8-gc.yaml`
