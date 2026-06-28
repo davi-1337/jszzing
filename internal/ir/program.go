@@ -26,6 +26,11 @@ func (p *Program) Append(stmt Statement) {
 	p.Statements = append(p.Statements, stmt)
 }
 
+func (p Program) Clone() Program {
+	out := Program{Statements: cloneStatements(p.Statements)}
+	return out
+}
+
 func LetStmt(target, expr string) Statement {
 	return Statement{Kind: Let, Target: target, Expr: expr}
 }
@@ -40,6 +45,17 @@ func RawStmt(expr string) Statement {
 
 func BlockStmt(header string, body []Statement) Statement {
 	return Statement{Kind: Block, Expr: header, Body: body}
+}
+
+func cloneStatements(in []Statement) []Statement {
+	out := make([]Statement, len(in))
+	for i, stmt := range in {
+		out[i] = stmt
+		if len(stmt.Body) > 0 {
+			out[i].Body = cloneStatements(stmt.Body)
+		}
+	}
+	return out
 }
 
 type Builder struct {
