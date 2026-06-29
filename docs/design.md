@@ -35,6 +35,10 @@ The first supported coverage mode is compatible with V8's existing Fuzzilli
 coverage integration. This keeps the V8 patch surface small and makes the MVP
 usable with an already instrumented `d8`.
 
+`patches/v8/build.sh` mirrors Fuzzilli's V8 build args and verifies the
+instrumentation through `jszzing check-v8`, including the intentional
+`FUZZILLI_CRASH` probe.
+
 ## Campaign Direction
 
 Each profile should bias generation toward one V8 subsystem instead of trying

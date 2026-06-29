@@ -44,6 +44,11 @@ func main() {
 			fmt.Fprintf(os.Stderr, "run: %v\n", err)
 			os.Exit(1)
 		}
+	case "check-v8":
+		if err := checkV8(os.Args[2:]); err != nil {
+			fmt.Fprintf(os.Stderr, "check-v8: %v\n", err)
+			os.Exit(1)
+		}
 	default:
 		usage()
 		os.Exit(2)
@@ -126,5 +131,5 @@ func run(args []string) error {
 
 func usage() {
 	fmt.Fprintln(os.Stderr, "usage: jszzing <command>")
-	fmt.Fprintln(os.Stderr, "commands: version, validate-profile, gen, run")
+	fmt.Fprintln(os.Stderr, "commands: version, validate-profile, gen, run, check-v8")
 }

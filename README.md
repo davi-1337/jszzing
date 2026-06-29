@@ -25,6 +25,7 @@ go run ./cmd/jszzing validate-profile profiles/v8.yaml
 go run ./cmd/jszzing gen --profile profiles/v8-turbofan.yaml --count 1 --seed 1337
 go build -o bin/fake-reprl ./cmd/fake-reprl
 go run ./cmd/jszzing run --profile profiles/v8.yaml --target ./bin/fake-reprl --workdir work/smoke --iterations 100
+go run ./cmd/jszzing check-v8 --profile profiles/v8.yaml --target ./bin/fake-reprl --workdir work/check-fake
 ```
 
 Profiles define the target, coverage transport, campaign domain, enabled
@@ -39,3 +40,16 @@ Included V8 campaigns:
 - `profiles/v8-regexp.yaml`
 - `profiles/v8-objects.yaml`
 - `profiles/v8-gc.yaml`
+
+## Building V8
+
+From a V8 checkout with Fuzzilli integration:
+
+```bash
+/path/to/jszzing/patches/v8/build.sh --test
+```
+
+The build script mirrors Fuzzilli's `Targets/V8/fuzzbuild.sh`, enables
+`v8_fuzzilli=true` plus sanitizer `trace-pc-guard` coverage, and runs
+`jszzing check-v8` to verify `FUZZILLI_PRINT`, REPRL reset, coverage, and an
+intentional `FUZZILLI_CRASH`.

@@ -65,9 +65,14 @@ func main() {
 			_ = syscall.Kill(syscall.Getpid(), syscall.SIGKILL)
 			time.Sleep(time.Second)
 		}
-		_, _ = dataWrite.Write([]byte("fake-reprl\n"))
+		if strings.Contains(source, "FUZZILLI_PRINT") {
+			_, _ = dataWrite.Write([]byte("fake-reprl print\n"))
+		} else {
+			_, _ = dataWrite.Write([]byte("fake-reprl\n"))
+		}
 		var status int32
-		if strings.Contains(source, "FAIL") {
+		trimmed := strings.TrimSpace(source)
+		if strings.Contains(source, "FAIL") || strings.HasPrefix(trimmed, "throw ") {
 			status = 1
 		}
 		var out [4]byte
