@@ -24,3 +24,9 @@ cd /path/to/v8
 Use `--dry-run` to validate the checkout and print the build commands without
 starting a V8 build. Use `--gn-only` to run `gn gen` and stop before the
 expensive Ninja build.
+
+If the compiler is killed by the OOM killer, resume with lower parallelism:
+
+```bash
+/path/to/jszzing/patches/v8/build.sh --test --jobs 1
+```

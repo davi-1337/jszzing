@@ -21,6 +21,7 @@ func checkV8(args []string) error {
 	target := fs.String("target", "", "REPRL-enabled d8 path")
 	workDir := fs.String("workdir", "work/check-v8", "working directory")
 	crashID := fs.Int("crash-id", 0, "FUZZILLI_CRASH id to trigger")
+	timeoutMS := fs.Int("timeout-ms", 5000, "per-probe timeout; values below the profile timeout use the profile timeout")
 	skipCrash := fs.Bool("skip-crash", false, "skip the intentional crash probe")
 	noCoverage := fs.Bool("no-coverage", false, "skip sanitizer coverage shared-memory check")
 	if err := fs.Parse(args); err != nil {
@@ -35,6 +36,10 @@ func checkV8(args []string) error {
 	}
 	if err := os.MkdirAll(*workDir, 0o755); err != nil {
 		return err
+	}
+	timeout := p.Target.TimeoutMS
+	if *timeoutMS > timeout {
+		timeout = *timeoutMS
 	}
 
 	env := copyStringMap(p.Target.Env)
@@ -55,7 +60,7 @@ func checkV8(args []string) error {
 		Args:               p.Target.Argv,
 		Env:                env,
 		WorkDir:            filepath.Join(*workDir, "reprl"),
-		Timeout:            time.Duration(p.Target.TimeoutMS) * time.Millisecond,
+		Timeout:            time.Duration(timeout) * time.Millisecond,
 		MaxExecsPerProcess: p.Target.MaxExecsPerProcess,
 	})
 	if err != nil {

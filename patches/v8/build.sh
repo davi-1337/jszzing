@@ -14,6 +14,7 @@ APPLY_PATCHES=1
 JSZZING_CHECK=1
 IS_DEBUG=false
 ASAN=false
+NINJA_JOBS="${JSZZING_NINJA_JOBS:-}"
 
 usage() {
   cat <<'USAGE'
@@ -27,6 +28,7 @@ Options:
   --target-cpu CPU       GN target_cpu value (default: x64)
   --debug                Build debug instead of release
   --asan                 Enable AddressSanitizer
+  --jobs N               Pass -j N to Ninja (or set JSZZING_NINJA_JOBS)
   --test                 Run v8_fuzzilli_test and jszzing check-v8 after build
   --no-tests             Do not run tests (default)
   --skip-patches         Do not apply patches/v8/patches/*.patch
@@ -58,6 +60,10 @@ while (($#)); do
     --asan)
       ASAN=true
       shift
+      ;;
+    --jobs)
+      NINJA_JOBS="$2"
+      shift 2
       ;;
     --test)
       RUN_TESTS=1
@@ -168,6 +174,12 @@ apply_patches
 
 GN="$(find_tool gn buildtools/linux64/gn third_party/depot_tools/gn)" || die "gn not found"
 NINJA="$(find_tool ninja third_party/ninja/ninja third_party/depot_tools/ninja)" || die "ninja not found"
+NINJA_ARGS=()
+if [ -n "$NINJA_JOBS" ]; then
+  [[ "$NINJA_JOBS" =~ ^[0-9]+$ ]] || die "--jobs must be a positive integer"
+  [ "$NINJA_JOBS" -gt 0 ] || die "--jobs must be positive"
+  NINJA_ARGS+=("-j" "$NINJA_JOBS")
+fi
 
 GN_ARGS=$(cat <<ARGS
 is_debug=$IS_DEBUG
@@ -198,9 +210,9 @@ echo "$GN_ARGS"
     exit 0
   fi
   if [ "$RUN_TESTS" -eq 1 ]; then
-    run_cmd "$NINJA" -C "$OUT_DIR" d8 v8_fuzzilli_test
+    run_cmd "$NINJA" -C "$OUT_DIR" "${NINJA_ARGS[@]}" d8 v8_fuzzilli_test
   else
-    run_cmd "$NINJA" -C "$OUT_DIR" d8
+    run_cmd "$NINJA" -C "$OUT_DIR" "${NINJA_ARGS[@]}" d8
   fi
 )
 
